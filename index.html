@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard – Web Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #080c14;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, #0d1f3c 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, #0a1a2e 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      color: #e0e8ff;
+    }
+
+    /* Prevención de FOUC: Evita el parpadeo y saltos de línea antes de que JS cargue */
+    user-dashboard:not(:defined),
+    user-card:not(:defined),
+    weather-time:not(:defined),
+    warning-badge:not(:defined) {
+      opacity: 0;
+      display: block;
+      min-height: 100px;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <user-dashboard>
+    <user-card
+      slot="card"
+      name="Alonso"
+      role="Profesor"
+      avatar="https://api.dicebear.com/9.x/bottts/svg?seed=Alonso">
+    </user-card>
+
+    <weather-time slot="weather" location="Liberia, Guanacaste"></weather-time>
+
+    <warning-badge slot="badge" pulsing>Sesión por expirar</warning-badge>
+  </user-dashboard>
+
+  <script type="module" src="./components/UserDashboard.js"></script>
+  <script type="module" src="./components/UserCard.js"></script>
+  <script type="module" src="./components/WeatherTime.js"></script>
+  <script type="module" src="./components/WarningBadge.js"></script>
+</body>
+</html>
