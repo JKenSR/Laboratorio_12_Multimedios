@@ -1,0 +1,17 @@
+{
+  "name": "Laboratorio_11",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+    "scripts": {
+    "dev": "servor src index.html 8080 --browse",
+    "deploy": "gh-pages -d src"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
